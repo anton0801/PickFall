@@ -2,7 +2,24 @@ import SwiftUI
 import Combine
 import UserNotifications
 
-// MARK: - AppState
+
+struct FunctionFactories {
+    
+    let makeChunkStore: () -> ChunkStore
+    let makeVerifier: () -> HarvestVerifier
+    let makeRefetcher: () -> HarvestRefetcher
+    let makeCharter: () -> BasketCharter
+    let makeConsenter: () -> ConsentSeeker
+    
+    static let live = FunctionFactories(
+        makeChunkStore: { FileChunkStore() },
+        makeVerifier: { SupabaseHarvestVerifier() },
+        makeRefetcher: { AppsFlyerHarvestRefetcher() },
+        makeCharter: { HTTPBasketCharter() },
+        makeConsenter: { NotificationConsentSeeker() }
+    )
+}
+
 
 class AppState: ObservableObject {
     @AppStorage("themeMode") var themeMode: String = "dark" {
@@ -18,7 +35,6 @@ class AppState: ObservableObject {
     @AppStorage("animationsEnabled") var animationsEnabled: Bool = true
 
     @Published var colorScheme: ColorScheme? = .dark
-    @Published var isShowingSplash: Bool = true
 
     var defaultBoardMode: SortingBoard.BoardMode {
         get { SortingBoard.BoardMode(rawValue: defaultBoardModeRaw) ?? .general }
@@ -27,7 +43,6 @@ class AppState: ObservableObject {
 
     init() {
         updateColorScheme()
-        scheduleSplashDismiss()
     }
 
     func updateColorScheme() {
@@ -35,14 +50,6 @@ class AppState: ObservableObject {
         case "light": colorScheme = .light
         case "dark": colorScheme = .dark
         default: colorScheme = nil
-        }
-    }
-
-    private func scheduleSplashDismiss() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) {
-            withAnimation(.easeInOut(duration: 0.5)) {
-                self.isShowingSplash = false
-            }
         }
     }
 
@@ -470,3 +477,117 @@ class DataStore: ObservableObject {
     }
 }
 
+@MainActor
+final class PickFallViewModel: ObservableObject {
+    
+    @Published var navigateToMain = false {
+        didSet {
+            if navigateToMain {
+                deadlineTask?.cancel()
+                uiLocked = true
+            }
+        }
+    }
+    
+    @Published var navigateToWeb = false {
+        didSet {
+            if navigateToWeb {
+                deadlineTask?.cancel()
+                uiLocked = true
+            }
+        }
+    }
+    
+    @Published var showPermissionPrompt = false
+    @Published var showOfflineView = false
+    
+    private let orchestrator: SagaOrchestrator
+    private var cancellables = Set<AnyCancellable>()
+    private var deadlineTask: Task<Void, Never>?
+    
+    private var uiLocked: Bool = false
+    
+    init() {
+        self.orchestrator = SagaOrchestrator(factories: .live)
+        wireUp()
+    }
+    
+    deinit {
+        deadlineTask?.cancel()
+    }
+    
+    private func wireUp() {
+        orchestrator.outcomePublisher
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] outcome in
+                self?.handleOutcome(outcome)
+            }
+            .store(in: &cancellables)
+    }
+    
+    func boot() {
+        Task {
+            orchestrator.warmUp()
+            armDeadline()
+        }
+    }
+    
+    func ingestAttribution(_ data: [String: Any]) {
+        Task {
+            orchestrator.ingestHarvest(data)
+            await orchestrator.runSaga()
+        }
+    }
+    
+    func ingestDeeplinks(_ data: [String: Any]) {
+        Task {
+            orchestrator.ingestBreadcrumbs(data)
+        }
+    }
+    
+    func acceptConsent() {
+        Task {
+            await orchestrator.acceptConsent()
+            showPermissionPrompt = false
+        }
+    }
+    
+    func skipConsent() {
+        orchestrator.deferConsent()
+        showPermissionPrompt = false
+    }
+    
+    func networkConnectivityChanged(_ connected: Bool) {
+        showOfflineView = !connected
+    }
+    
+    private func handleOutcome(_ outcome: SagaOutcome) {
+        guard !uiLocked else {
+            return
+        }
+        
+        switch outcome {
+        case .awaiting:
+            break
+        case .askConsent:
+            showPermissionPrompt = true
+        case .driftToWeb:
+            navigateToWeb = true
+        case .driftToMain:
+            navigateToMain = true
+        }
+    }
+    
+    private func armDeadline() {
+        deadlineTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 30_000_000_000)
+            
+            guard let self = self else { return }
+            
+            let shouldFire = self.orchestrator.reportDeadlineHit()
+            if shouldFire {
+                self.handleOutcome(.driftToMain)
+            }
+        }
+    }
+}

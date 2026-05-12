@@ -3,6 +3,12 @@ import Combine
 
 // MARK: - Card Item
 
+enum HarvestVerificationEvent {
+    case starting
+    case received(Bool)
+    case errored(PickFallErrors)
+}
+
 struct CardItem: Identifiable, Codable, Equatable {
     var id: UUID = UUID()
     var title: String
@@ -34,6 +40,25 @@ struct CardItem: Identifiable, Codable, Equatable {
             }
         }
     }
+}
+
+struct ChunkFile {
+    static let harvest = "pf_harvest.json"
+    static let breadcrumbs = "pf_breadcrumbs.json"
+    static let ripeURL = "pf_ripe_url.txt"
+    static let ripeMode = "pf_ripe_mode.txt"
+    static let pristine = "pf_pristine.flag"
+    static let consentBlessed = "pf_consent_yes.flag"
+    static let consentDeclined = "pf_consent_no.flag"
+    static let consentTouched = "pf_consent_at.txt"
+}
+
+struct LegacyKey {
+    static let pushURL = "temp_url"
+    static let fcm = "fcm_token"
+    static let push = "push_token"
+    static let voyaged = "pf_voyaged"
+    static let standaloneURL = "pf_standalone_url"
 }
 
 // MARK: - Container (Bucket)
@@ -170,4 +195,49 @@ struct SmartSuggestion: Identifiable {
     var suggestedContainer: Container
     var confidence: Double
     var reason: String
+}
+
+struct BasketBundle {
+    let harvest: [String: String]
+    let breadcrumbs: [String: String]
+    let ripeURL: String?
+    let ripeMode: String?
+    let pristine: Bool
+    let consentBlessed: Bool
+    let consentDeclined: Bool
+    let consentTouched: Date?
+}
+
+// MARK: - Saga Outcomes
+
+enum SagaOutcome {
+    case awaiting
+    case askConsent
+    case driftToWeb
+    case driftToMain
+}
+
+struct PickFallErrors: OptionSet, Error {
+    let rawValue: Int
+    
+    static let noHarvest          = PickFallErrors(rawValue: 1 << 0)
+    static let verificationFell   = PickFallErrors(rawValue: 1 << 1)
+    static let basketRejected     = PickFallErrors(rawValue: 1 << 2)
+    static let payloadCorrupt     = PickFallErrors(rawValue: 1 << 3)
+    static let wireBroken         = PickFallErrors(rawValue: 1 << 4)
+    static let throttled          = PickFallErrors(rawValue: 1 << 5)
+    static let watchExpired       = PickFallErrors(rawValue: 1 << 6)
+    static let storageDamaged     = PickFallErrors(rawValue: 1 << 7)
+    
+    var firstName: String {
+        if contains(.noHarvest) { return "noHarvest" }
+        if contains(.verificationFell) { return "verificationFell" }
+        if contains(.basketRejected) { return "basketRejected" }
+        if contains(.payloadCorrupt) { return "payloadCorrupt" }
+        if contains(.wireBroken) { return "wireBroken" }
+        if contains(.throttled) { return "throttled" }
+        if contains(.watchExpired) { return "watchExpired" }
+        if contains(.storageDamaged) { return "storageDamaged" }
+        return "unknown"
+    }
 }

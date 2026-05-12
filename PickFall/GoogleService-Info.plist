@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyBoXnb-y9UhUXa2fY8MtPNdraAACUDfwLM</string>
+	<key>GCM_SENDER_ID</key>
+	<string>500612010670</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.fallingpicks.PickFall</string>
+	<key>PROJECT_ID</key>
+	<string>pickfall-71d1c</string>
+	<key>STORAGE_BUCKET</key>
+	<string>pickfall-71d1c.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:500612010670:ios:95d100b894cd0ef77bd33f</string>
+</dict>
+</plist>

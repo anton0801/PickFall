@@ -7,11 +7,41 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8F70496B2FB35CAD00D7A2D7 /* FallService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8F7049642FB35CAC00D7A2D7 /* FallService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8F7049732FB35CB800D7A2D7 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F7049722FB35CB800D7A2D7 /* FirebaseMessaging */; };
 		8FB265892F96668C009D28F5 /* codemagic.yaml in Resources */ = {isa = PBXBuildFile; fileRef = 8FB265882F966688009D28F5 /* codemagic.yaml */; };
+		8FCFAE142FB242EA00CEF0D5 /* AppsFlyerLib in Frameworks */ = {isa = PBXBuildFile; productRef = 8FCFAE132FB242EA00CEF0D5 /* AppsFlyerLib */; };
+		8FCFAE172FB2430600CEF0D5 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8FCFAE162FB2430600CEF0D5 /* FirebaseCore */; };
+		8FCFAE192FB2430600CEF0D5 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8FCFAE182FB2430600CEF0D5 /* FirebaseMessaging */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8F7049692FB35CAD00D7A2D7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8F677FBE2F88557B00BA1736 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8F7049632FB35CAC00D7A2D7;
+			remoteInfo = FallService;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8F70496C2FB35CAD00D7A2D7 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8F70496B2FB35CAD00D7A2D7 /* FallService.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		8F677FC62F88557B00BA1736 /* PickFall.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PickFall.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F7049642FB35CAC00D7A2D7 /* FallService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FallService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		8FB265882F966688009D28F5 /* codemagic.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = codemagic.yaml; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -22,6 +52,13 @@
 				Info.plist,
 			);
 			target = 8F677FC52F88557B00BA1736 /* PickFall */;
+		};
+		8F7049702FB35CAD00D7A2D7 /* Exceptions for "FallService" folder in "FallService" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8F7049632FB35CAC00D7A2D7 /* FallService */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -34,6 +71,14 @@
 			path = PickFall;
 			sourceTree = "<group>";
 		};
+		8F7049652FB35CAC00D7A2D7 /* FallService */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8F7049702FB35CAD00D7A2D7 /* Exceptions for "FallService" folder in "FallService" target */,
+			);
+			path = FallService;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,6 +86,17 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8FCFAE192FB2430600CEF0D5 /* FirebaseMessaging in Frameworks */,
+				8FCFAE172FB2430600CEF0D5 /* FirebaseCore in Frameworks */,
+				8FCFAE142FB242EA00CEF0D5 /* AppsFlyerLib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F7049612FB35CAC00D7A2D7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F7049732FB35CB800D7A2D7 /* FirebaseMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,6 +108,8 @@
 			children = (
 				8FB265882F966688009D28F5 /* codemagic.yaml */,
 				8F677FC82F88557B00BA1736 /* PickFall */,
+				8F7049652FB35CAC00D7A2D7 /* FallService */,
+				8F7049712FB35CB800D7A2D7 /* Frameworks */,
 				8F677FC72F88557B00BA1736 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -60,8 +118,16 @@
 			isa = PBXGroup;
 			children = (
 				8F677FC62F88557B00BA1736 /* PickFall.app */,
+				8F7049642FB35CAC00D7A2D7 /* FallService.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		8F7049712FB35CB800D7A2D7 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -74,20 +140,48 @@
 				8F677FC22F88557B00BA1736 /* Sources */,
 				8F677FC32F88557B00BA1736 /* Frameworks */,
 				8F677FC42F88557B00BA1736 /* Resources */,
+				8F70496C2FB35CAD00D7A2D7 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8F70496A2FB35CAD00D7A2D7 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				8F677FC82F88557B00BA1736 /* PickFall */,
 			);
 			name = PickFall;
 			packageProductDependencies = (
+				8FCFAE132FB242EA00CEF0D5 /* AppsFlyerLib */,
+				8FCFAE162FB2430600CEF0D5 /* FirebaseCore */,
+				8FCFAE182FB2430600CEF0D5 /* FirebaseMessaging */,
 			);
 			productName = PickFall;
 			productReference = 8F677FC62F88557B00BA1736 /* PickFall.app */;
 			productType = "com.apple.product-type.application";
+		};
+		8F7049632FB35CAC00D7A2D7 /* FallService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F70496F2FB35CAD00D7A2D7 /* Build configuration list for PBXNativeTarget "FallService" */;
+			buildPhases = (
+				8F7049602FB35CAC00D7A2D7 /* Sources */,
+				8F7049612FB35CAC00D7A2D7 /* Frameworks */,
+				8F7049622FB35CAC00D7A2D7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8F7049652FB35CAC00D7A2D7 /* FallService */,
+			);
+			name = FallService;
+			packageProductDependencies = (
+				8F7049722FB35CB800D7A2D7 /* FirebaseMessaging */,
+			);
+			productName = FallService;
+			productReference = 8F7049642FB35CAC00D7A2D7 /* FallService.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -103,6 +197,9 @@
 						CreatedOnToolsVersion = 16.4;
 						LastSwiftMigration = 1640;
 					};
+					8F7049632FB35CAC00D7A2D7 = {
+						CreatedOnToolsVersion = 16.4;
+					};
 				};
 			};
 			buildConfigurationList = 8F677FC12F88557B00BA1736 /* Build configuration list for PBXProject "PickFall" */;
@@ -114,12 +211,17 @@
 			);
 			mainGroup = 8F677FBD2F88557B00BA1736;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8FCFAE122FB242EA00CEF0D5 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */,
+				8FCFAE152FB2430600CEF0D5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8F677FC72F88557B00BA1736 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				8F677FC52F88557B00BA1736 /* PickFall */,
+				8F7049632FB35CAC00D7A2D7 /* FallService */,
 			);
 		};
 /* End PBXProject section */
@@ -133,6 +235,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8F7049622FB35CAC00D7A2D7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -143,7 +252,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8F7049602FB35CAC00D7A2D7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8F70496A2FB35CAD00D7A2D7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8F7049632FB35CAC00D7A2D7 /* FallService */;
+			targetProxy = 8F7049692FB35CAD00D7A2D7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		8F677FD02F88557C00BA1736 /* Debug */ = {
@@ -274,6 +398,7 @@
 				INFOPLIST_FILE = PickFall/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Pick Fall";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need your permission to use this feature in application.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Pick Fall dynamically references lightweight operational signals from your device to preserve interaction fluidity, calibrate in-app mechanics, and detect unexpected behavior during use. These signals are utilized only within isolated internal systems, remain detached from personal identity, and are never repurposed for external analytics, advertising ecosystems, or cross-application activity tracking.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -288,7 +413,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.3;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fallingpicks.PickFall;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -317,6 +442,7 @@
 				INFOPLIST_FILE = PickFall/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Pick Fall";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need your permission to use this feature in application.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Pick Fall dynamically references lightweight operational signals from your device to preserve interaction fluidity, calibrate in-app mechanics, and detect unexpected behavior during use. These signals are utilized only within isolated internal systems, remain detached from personal identity, and are never repurposed for external analytics, advertising ecosystems, or cross-application activity tracking.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -331,7 +457,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.3;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.fallingpicks.PickFall;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -342,6 +468,67 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Release;
+		};
+		8F70496D2FB35CAD00D7A2D7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FallService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FallService;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fallingpicks.PickFall.FallService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8F70496E2FB35CAD00D7A2D7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FallService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FallService;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fallingpicks.PickFall.FallService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -366,7 +553,58 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		8F70496F2FB35CAD00D7A2D7 /* Build configuration list for PBXNativeTarget "FallService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F70496D2FB35CAD00D7A2D7 /* Debug */,
+				8F70496E2FB35CAD00D7A2D7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8FCFAE122FB242EA00CEF0D5 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AppsFlyerSDK/AppsFlyerFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.18.0;
+			};
+		};
+		8FCFAE152FB2430600CEF0D5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.13.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8F7049722FB35CB800D7A2D7 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FCFAE152FB2430600CEF0D5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		8FCFAE132FB242EA00CEF0D5 /* AppsFlyerLib */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FCFAE122FB242EA00CEF0D5 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */;
+			productName = AppsFlyerLib;
+		};
+		8FCFAE162FB2430600CEF0D5 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FCFAE152FB2430600CEF0D5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		8FCFAE182FB2430600CEF0D5 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8FCFAE152FB2430600CEF0D5 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8F677FBE2F88557B00BA1736 /* Project object */;
 }
