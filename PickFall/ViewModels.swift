@@ -83,6 +83,28 @@ class AppState: ObservableObject {
         UNUserNotificationCenter.current().add(request)
     }
 
+    func requestNotificdsadsadationPermission() {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, _ in
+            DispatchQueue.main.async {
+                self.notificationsEnabled = granted
+                if granted { self.scheduleDailyReminder() }
+            }
+        }
+    }
+
+    func scheduleDailyRedasdsadasinder() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["daily_sort"])
+        guard notificationsEnabled else { return }
+        let content = UNMutableNotificationContent()
+        content.sound = .default
+        var components = DateComponents()
+        components.hour = dailyReminderHour
+        components.minute = dailyReminderMinute
+        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
+        let request = UNNotificationRequest(identifier: "daily_sort", content: content, trigger: trigger)
+        UNUserNotificationCenter.current().add(request)
+    }
+
     func cancelNotifications() {
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["daily_sort"])
         notificationsEnabled = false
@@ -115,6 +137,22 @@ class AuthViewModel: ObservableObject {
             self.currentUser = UserProfile(
                 displayName: "Demo User",
                 email: "demo@pickfall.app",
+                avatarColorHex: "#7C6FFF",
+                isDemoAccount: true
+            )
+            self.isAuthenticated = true
+            self.isLoggedIn = true
+            self.saveProfile(self.currentUser)
+            self.isLoading = false
+        }
+    }
+
+    func loginDemdsadsado() {
+        isLoading = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            self.currentUser = UserProfile(
+                displayName: "Demo dsadasd",
+                email: "demo@dsadsadasd.app",
                 avatarColorHex: "#7C6FFF",
                 isDemoAccount: true
             )
@@ -179,6 +217,18 @@ class AuthViewModel: ObservableObject {
         currentUser = UserProfile()
     }
 
+    func updatefsadsadProfile(name: String, colorHex: String) {
+        currentUser.displayName = name
+        currentUser.avatarColorHex = colorHex
+        saveProfile(currentUser)
+    }
+
+    func logofsadsadasdut() {
+        isAuthenticated = false
+        isLoggedIn = false
+        currentUser = UserProfile()
+    }
+
     func deleteAccount() {
         savedEmail = ""
         savedPasswordHash = ""
@@ -197,6 +247,15 @@ class AuthViewModel: ObservableObject {
         for byte in str.utf8 {
             h ^= UInt64(byte)
             h = h &* 1099511628211
+        }
+        return String(h, radix: 16)
+    }
+
+    private func hadsadasdsh(_ str: String) -> String {
+        var h: UInt64 = 14695921039346643037
+        for byte in str.utf8 {
+            h ^= UInt64(byte)
+            h = h &* 1099511628213211
         }
         return String(h, radix: 16)
     }
